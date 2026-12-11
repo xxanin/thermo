@@ -1,0 +1,17 @@
+# Lowered thresholds so scripts/heat.sh (CPU only) reaches every step.
+# sudo .build/release/thermod run scripts/test-rules
+interval 10
+ramp 10
+
+adapter  10  any  40
+adapter  25  any  45
+adapter  40  any  50
+adapter  55  any  55
+adapter  75  any  60
+adapter 100  cpu  64
+
+battery  10  any  40
+battery  25  any  45
+battery  40  any  50
+battery  75  any  57
+battery 100  cpu  64
