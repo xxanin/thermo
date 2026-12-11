@@ -5,11 +5,11 @@
 > 27). Feel free to try it or borrow from it.
 
 A tiny fan control daemon for Apple Silicon MacBooks. The fans follow a few
-simple temperature rules from a text file instead of macOS's own curve, and go
-back to macOS whenever no rule applies.
+simple temperature rules from a text file and go back to macOS whenever no
+rule applies.
 
 ```
-$ thermod   # example while under load
+$ thermod
 daemon   running, pid 526
 mode     auto
 power    adapter
@@ -40,8 +40,7 @@ LaunchDaemon (it needs root to set fan speeds). If you don't have
 `~/.config/thermo/rules` yet, it copies `rules.example` there. Quit any other
 fan control app first, two of them will fight over the fans.
 
-`sudo ./uninstall.sh` removes it and gives the fans back to macOS. Your rules
-file is left alone.
+`sudo ./uninstall.sh` removes it and gives the fans back to macOS.
 
 The sensor list is mapped for M2 Pro. On other Apple Silicon Macs some sensors
 may be missing (`thermod log` lists them); if no CPU sensor is found at all, it
@@ -58,7 +57,7 @@ thermod restart   # restart the daemon
 thermod log       # follow the daemon log
 ```
 
-Rules live in `~/.config/thermo/rules` and are reloaded on save:
+Rules are described in `~/.config/thermo/rules` and are reloaded on save:
 
 ```
 interval 10      # secs between rule checks
@@ -89,8 +88,6 @@ each fan's min and max speed. See `rules.example` for a full curve.
   then handed back to macOS, which stops them. They are also handed back on
   sleep, on exit and in `system` mode. If it crashes, launchd restarts it and
   the first thing it does is hand the fans back.
-- **No sudo for daily use.** The mode is a file in your own config folder, so
-  `thermod max` or `thermod auto` work without sudo.
 
 ## License
 
