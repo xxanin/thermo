@@ -1,0 +1,24 @@
+# thermod fan rules, edited live (reloaded on save)
+# <adapter|battery> <percent> <any|cpu|gpu|battery|ssd|board> <above °C>
+# percent is between each fan's min and max rpm; highest matching rule wins;
+# below every rule the fans ramp to min and go back to macOS. Modes: thermod auto|max|system
+
+interval 10      # secs between rule checks
+ramp 10          # secs every speed change takes
+hyst 1           # °C under a rule's limit before fans step down (or go back to macOS)
+
+adapter  15  any      65
+adapter  35  any      78
+adapter  60  any      88
+adapter 100  any      95
+adapter  30  battery  34
+adapter  60  battery  37
+adapter 100  battery  40
+
+battery  15  any      70
+battery  35  any      82
+battery  65  any      90
+battery 100  any      97
+battery  30  battery  34
+battery  60  battery  37
+battery 100  battery  40

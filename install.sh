@@ -11,7 +11,11 @@ src=$(cd "$(dirname "$0")" && pwd)
 [ "$(id -u)" -eq 0 ] || { echo "run with sudo"; exit 1; }
 user=${SUDO_USER:?run via sudo from your user account}
 rules=$(eval echo "~$user")/.config/thermo/rules
-[ -f "$rules" ] || { echo "no rules at $rules"; exit 1; }
+if [ ! -f "$rules" ]; then
+    sudo -u "$user" mkdir -p "$(dirname "$rules")"
+    sudo -u "$user" cp "$src/rules.example" "$rules"
+    echo "created $rules from rules.example"
+fi
 
 launchctl bootout system/$label 2>/dev/null || true
 if pgrep -xq thermod; then echo "another thermod is running (pid $(pgrep -x thermod | xargs)); stop it first"; exit 1; fi
